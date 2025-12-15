@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, maximum-scale=1.0, initial-scale=1">
+    <title>Help</title>
+</head>
+
+<body>
+
+<div class="mainOuterDIV">
+    <div class="helpBox">
+        <div class="helpBoxInner">
+            <div class="helpCommonIcon">
+                <img class="ImgLeft" src="images/dashboard.png"/>
+            </div>
+
+            <div class="helpDetailsRight" onclick="">
+                <div class="helpHeading">Dashboard</div>
+                <div class="helpContent">
+                    <div class="contentSection">
+                        <div class="contentDetails" id="">
+                            <div class="wideDIV">The MEDNET HIS 2.0 has been designed to enable you to view</div>
+                            <div class="wideDIV" style="margin-top:5px;">
+                                <div class="bulletDIV"></div>
+                                <div class="bulletLabelDIV">Clinical Data</div>
+                            </div>
+                            <div class="wideDIV" style="margin-top:5px;">
+                                <div class="bulletDIV"></div>
+                                <div class="bulletLabelDIV">Human Resource</div>
+                            </div>
+                            <div class="wideDIV" style="margin-top:5px;">
+                                <div class="bulletDIV"></div>
+                                <div class="bulletLabelDIV">Support Features</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="helpBox">
+        <div class="helpBoxInner">
+            <div class="helpCommonIcon">
+                <img class="ImgLeft" src="images/clinical.png"/>
+            </div>
+
+            <div class="helpDetailsRight" onclick="activeClinicalSection();">
+                <div class="helpHeading">Clinical</div>
+
+                <div class="contentSection dispNone" id="showOnExpandClinical">
+                    <div class="helpContent">
+                        <div class="contentSection">
+                            <div class="bulletDIV"></div>
+                            <div class="bulletLabelDIV">Appointments:</div>
+                            <div class="contentDetails" style="padding-left: 14px;">
+                                - User can view all the appointments according to the preferred list of doctors.
+                            </div>
+                        </div>
+
+                        <div class="contentSection">
+                            <div class="bulletDIV"></div>
+                            <div class="bulletLabelDIV">OPD Patients:</div>
+                            <div class="contentDetails" style="padding-left: 14px;">
+                                - User can view all the opd patients according to the preferred list of doctors.<br>
+                                - Clicking on the name,patient's registration details, reports, voice notes and summary can be seen.
+                            </div>
+                        </div>
+
+                        <div class="contentSection">
+                            <div class="bulletDIV"></div>
+                            <div class="bulletLabelDIV">Telemedicine:</div>
+                            <div class="contentDetails" style="padding-left: 14px;">
+                                - Doctors can carry out online consultations.<br>
+                                - View and send messages to patients,view complaints and give the treatment summary.
+                            </div>
+                        </div>
+
+                        <div class="contentSection">
+                            <div class="bulletDIV"></div>
+                            <div class="bulletLabelDIV">Admissions:</div>
+                            <div class="contentDetails" style="padding-left: 14px;">
+                                - User can view all the IPD patients according to the preferred list of doctors.<br>
+                                - Clicking on the name, patient's registration details, reports, voice notes and discharge details can be seen.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrowCommonIcon" onclick="activeClinicalSection();" id="rightArrClinical">
+                <img class="arrowRight" src="images/ic_keyboard_arrow_right_black_24px.svg"/>
+            </div>
+            <div class="arrowCommonIcon dispNone" onclick="hideClinicalSection();" id="downArrClinical">
+                <img class="arrowRight" src="images/ic_keyboard_arrow_down_black_24px.svg"/>
+            </div>
+        </div>
+    </div>
+
+    <div class="helpBox">
+        <div class="helpBoxInner">
+            <div class="helpCommonIcon">
+                <img class="ImgLeft" src="images/human resources.png"/>
+            </div>
+
+            <div class="helpDetailsRight" onclick="activeHumanResourceSection();">
+                <div class="helpHeading">Human Resource</div>
+
+                <div class="contentSection dispNone" id="showOnExpandHumanResource">
+                    <div class="helpContent">
+                        <div class="contentSection">
+                            <div class="bulletDIV"></div>
+                            <div class="bulletLabelDIV">Attendance:</div>
+                            <div class="contentDetails" style="padding-left: 14px;">
+                                - Employee can view their own attendance.<br>
+                                - Employee also able to see details of his/her attendance details.
+                            </div>
+                        </div>
+
+                        <div class="contentSection">
+                            <div class="bulletDIV"></div>
+                            <div class="bulletLabelDIV">Missing Punch:</div>
+                            <div class="contentDetails" style="padding-left: 14px;">
+                                - Employee can request to consider his/her missed punch to authorised person.
+                            </div>
+                        </div>
+
+                        <div class="contentSection">
+                            <div class="bulletDIV"></div>
+                            <div class="bulletLabelDIV">Leave Request:</div>
+                            <div class="contentDetails" style="padding-left: 14px;">
+                                - Employee can request for leave,to their supervisor.<br>
+                                - Employee can view balance leave.
+                            </div>
+                        </div>
+
+                        <div class="contentSection">
+                            <div class="bulletDIV"></div>
+                            <div class="bulletLabelDIV">Pending Request:</div>
+                            <div class="contentDetails" style="padding-left: 14px;">
+                                - Employee can approve/reject various request of their subordinates.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrowCommonIcon" onclick="activeHumanResourceSection();" id="rightArrHumanResource">
+                <img class="arrowRight" src="images/ic_keyboard_arrow_right_black_24px.svg"/>
+            </div>
+            <div class="arrowCommonIcon dispNone" onclick="hideHumanResourceSection();" id="downArrHumanResource">
+                <img class="arrowRight" src="images/ic_keyboard_arrow_down_black_24px.svg"/>
+            </div>
+        </div>
+    </div>
+
+    <div class="helpBox">
+        <div class="helpBoxInner">
+            <div class="helpCommonIcon">
+                <img class="ImgLeft" src="images/support.png"/>
+            </div>
+
+            <div class="helpDetailsRight" onclick="activeSupportListSection();">
+                <div class="helpHeading">Support</div>
+
+                <div class="contentSection dispNone" id="showOnExpandSupportList">
+                    <div class="helpContent">
+                        <div class="contentSection">
+                            <div class="contentDetails" style="padding-left: 0px;">
+                                - The user can raise their issues by creating a ticket for the concerned department.<br>
+                                - The user can create a ticket for MEDNET issues.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrowCommonIcon" onclick="activeSupportListSection();" id="rightArrSupportList">
+                <img class="arrowRight" src="images/ic_keyboard_arrow_right_black_24px.svg"/>
+            </div>
+            <div class="arrowCommonIcon dispNone" onclick="hideSupportListSection();" id="downArrSupportList">
+                <img class="arrowRight" src="images/ic_keyboard_arrow_down_black_24px.svg"/>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="goToTopDIV" onclick="topFunction();" style="display:none;"><img class="arrowUp" title="Top"  src="images/ic_keyboard_arrow_up_black_24px.svg" /></div>
+
+</div>
+
+</body>
+
+</html>
+
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: #ffffff;
+        color: #34485d;
+        font-family: roboto,helvetica,sans-serif,arial;
+        font-size: 12px !important;
+        height: 100%;
+        line-height: 1.5em !important;
+        text-rendering: optimizelegibility;
+    }
+    * {
+        margin: 0;
+        padding: 0;
+    }
+    * {
+        box-sizing:border-box;
+    }
+    .pull_left{
+        float:left;
+    }
+    .wideDIV{
+        float: left;
+        width:100%;
+    }
+    .helpBox{
+        float:left;
+        padding: 20px 10px 0;
+        width:100%;
+        box-sizing:border-Box;
+    }
+    .helpBoxInner{
+        float:left;
+        border-bottom:1px solid #dedede;
+        width:100%;
+        padding-bottom:20px;
+    }
+    .helpCommonIcon {
+      float: left;
+      margin: -4px 0;
+      width: 24px;
+    }
+    .arrowCommonIcon{
+        width:20px;
+        float:right;
+    }
+    .helpDetailsRight{
+        width:78%;
+        width:calc(100% - 60px);
+        float:left;
+        padding-left:10px;
+    }
+    .helpHeading{
+        color: #000;
+        float: left;
+        font-size: 16px;
+        width: 100%;
+    }
+    .helpContent{
+        float: left;
+        width:100%;
+        margin: 0px;
+    }
+    .ImgLeft{
+        float: left;
+        width: 100%;
+        margin-top:0px;
+    }
+    .arrowRight{
+        float: left;
+        height: 20px;
+        width: 20px;
+        margin-top:0px;
+        cursor: pointer;
+    }
+    .contentSection {
+        width: 100%;
+        float: left;
+        margin-top: 5px;
+    }
+    .bulletDIV {
+        background: #aaa none repeat scroll 0 0;
+        border-radius: 50%;
+        float: left;
+        height: 8px;
+        margin: 6px 6px 0 0;
+        width: 8px;
+    }
+    .bulletLabelDIV {
+      color: #777;
+      float: left;
+      font-weight: bold;
+    }
+    .contentDetails{
+        float: left;
+        width: 93%;
+        width: calc(100% - 15px);
+        color: #777;
+        line-height: 19px;
+    }
+    .textEllipsis {
+        box-sizing: border-box;
+        overflow: hidden;
+        padding-right: 5px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .arrowUp{
+        float:left;
+        width:25px;
+    }
+    .goToTopDIV {
+      background: #ef5350 none repeat scroll 0 0;
+      border-radius: 50%;
+      bottom: 15px;
+      cursor: pointer;
+      float: left;
+      height: 44px;
+      margin: 0 5px 5px 0;
+      padding: 10px;
+      position: fixed;
+      right: 20px;
+      width: 44px;
+    }
+    .dispNone{
+        display: none;
+    }
+    .mainOuterDIV{
+        border: 1px solid #eee;
+        border-radius: 7px;
+        box-sizing: border-box;
+        margin: 10px;
+        width: 93.5%;
+        width: calc(100% - 20px);
+        overflow: hidden;
+    }
+</style>
+
+<script>
+    function activeClinicalSection(){
+        document.getElementById('rightArrClinical').style.display = 'none';
+        document.getElementById('downArrClinical').style.display = 'block';
+        document.getElementById('showOnExpandClinical').style.display = 'block';
+
+        hideHumanResourceSection();
+        hideSupportListSection();
+    }
+    function hideClinicalSection(){
+        document.getElementById('rightArrClinical').style.display = 'block';
+        document.getElementById('downArrClinical').style.display = 'none';
+        document.getElementById('showOnExpandClinical').style.display = 'none';
+    }
+
+    function activeHumanResourceSection(){
+        document.getElementById('rightArrHumanResource').style.display = 'none';
+        document.getElementById('downArrHumanResource').style.display = 'block';
+        document.getElementById('showOnExpandHumanResource').style.display = 'block';
+
+        hideClinicalSection();
+        hideSupportListSection();
+    }
+    function hideHumanResourceSection(){
+        document.getElementById('rightArrHumanResource').style.display = 'block';
+        document.getElementById('downArrHumanResource').style.display = 'none';
+        document.getElementById('showOnExpandHumanResource').style.display = 'none';
+    }
+
+    function activeSupportListSection(){
+        document.getElementById('rightArrSupportList').style.display = 'none';
+        document.getElementById('downArrSupportList').style.display = 'block';
+        document.getElementById('showOnExpandSupportList').style.display = 'block';
+
+        hideClinicalSection();
+        hideHumanResourceSection();
+    }
+    function hideSupportListSection(){
+        document.getElementById('rightArrSupportList').style.display = 'block';
+        document.getElementById('downArrSupportList').style.display = 'none';
+        document.getElementById('showOnExpandSupportList').style.display = 'none';
+    }
+
+    function topFunction() {
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+    }
+</script>
