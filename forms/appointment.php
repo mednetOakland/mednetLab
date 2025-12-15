@@ -1,45 +1,92 @@
 <?php
-  /**
-  * Requires the "PHP Email Form" library
-  * The "PHP Email Form" library is available only in the pro version of the template
-  * The library should be uploaded to: vendor/php-email-form/php-email-form.php
-  * For more info and help: https://bootstrapmade.com/php-email-form/
-  */
+// Enable error reporting for debugging
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
-  // Replace contact@example.com with your real receiving email address
-  $receiving_email_address = 'contact@example.com';
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
 
-  if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
-    include( $php_email_form );
-  } else {
-    die( 'Unable to load the "PHP Email Form" Library!');
-  }
+require '../PHPMailer/src/Exception.php';
+require '../PHPMailer/src/PHPMailer.php';
+require '../PHPMailer/src/SMTP.php';
 
-  $contact = new PHP_Email_Form;
-  $contact->ajax = true;
-  
-  $contact->to = $receiving_email_address;
-  $contact->from_name = $_POST['name'];
-  $contact->from_email = $_POST['email'];
-  $contact->subject = 'Online Appointment Form';
+// Only process POST requests
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-  // Uncomment below code if you want to use SMTP to send emails. You need to enter your correct SMTP credentials
-  /*
-  $contact->smtp = array(
-    'host' => 'example.com',
-    'username' => 'example',
-    'password' => 'pass',
-    'port' => '587'
-  );
-  */
+    // Sanitize user input
+    $name = htmlspecialchars($_POST['name'] ?? 'N/A');
+    $email = filter_var($_POST['email'] ?? '', FILTER_SANITIZE_EMAIL);
+    $phone = htmlspecialchars($_POST['phone'] ?? 'N/A');
+    $appointment_date = htmlspecialchars($_POST['date'] ?? 'N/A');
+    $department = htmlspecialchars($_POST['department'] ?? 'N/A');
+    $doctor = htmlspecialchars($_POST['doctor'] ?? 'N/A');
+    $message = htmlspecialchars($_POST['message'] ?? 'N/A');
 
-  $contact->add_message( $_POST['name'], 'Name');
-  $contact->add_message( $_POST['email'], 'Email');
-  $contact->add_message( $_POST['phone'], 'Phone');
-  $contact->add_message( $_POST['date'], 'Appointment Date');
-  $contact->add_message( $_POST['department'], 'Department');
-  $contact->add_message( $_POST['doctor'], 'Doctor');
-  $contact->add_message( $_POST['message'], 'Message');
+    // Validate email
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        echo "Error: Invalid email address.";
+        exit;
+    }
 
-  echo $contact->send();
+    $mail = new PHPMailer(true);
+
+    try {
+        // SMTP server configuration
+        $mail->isSMTP();
+        $mail->Host       = 'smtp.gmail.com';
+        $mail->SMTPAuth   = true;
+        $mail->Username   = 'prajubhagat375@gmail.com'; // Your Gmail
+        $mail->Password   = 'ztkd qaux ueuv lrxs';      // Gmail App Password
+        $mail->SMTPSecure = 'tls';
+        $mail->Port       = 587;
+
+        // SSL options to allow self-signed certificates (optional)
+        $mail->SMTPOptions = [
+            'ssl' => [
+                'verify_peer' => false,
+                'verify_peer_name' => false,
+                'allow_self_signed' => true,
+            ],
+        ];
+
+        // Sender and recipient
+        $mail->setFrom('prajubhagat375@gmail.com', 'Appointment Form');
+        $mail->addAddress('prajubhagat375@gmail.com'); // Receiving email
+        $mail->addReplyTo($email, $name);             // Reply goes to user
+
+        // Email subject and body
+        $mail->isHTML(true);
+        $mail->Subject = "New Appointment Request from $name";
+        $mail->Body    = "
+            <h2>Online Appointment Request</h2>
+            <p><strong>Name:</strong> $name</p>
+            <p><strong>Email:</strong> $email</p>
+            <p><strong>Phone:</strong> $phone</p>
+            <p><strong>Appointment Date:</strong> $appointment_date</p>
+            <p><strong>Department:</strong> $department</p>
+            <p><strong>Doctor:</strong> $doctor</p>
+            <p><strong>Message:</strong><br>$message</p>
+        ";
+
+        $mail->AltBody = 
+            "Online Appointment Request\n" .
+            "Name: $name\n" .
+            "Email: $email\n" .
+            "Phone: $phone\n" .
+            "Appointment Date: $appointment_date\n" .
+            "Department: $department\n" .
+            "Doctor: $doctor\n" .
+            "Message: $message\n";
+
+        // Send the email
+        $mail->send();
+        echo "success";
+    } catch (Exception $e) {
+        echo "Error: {$mail->ErrorInfo}";
+    }
+
+} else {
+    echo "Invalid request method.";
+}
 ?>
