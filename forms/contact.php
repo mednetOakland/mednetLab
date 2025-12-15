@@ -49,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $mail->send();
         echo "Success: Email sent.";
     } catch (Exception $e) {
-        echo "Error: {$mail->ErrorInfo}";
+        echo "Error New: {$mail->ErrorInfo}";
     }
 } else {
     echo "Invalid request method.";
